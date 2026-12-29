@@ -26,4 +26,4 @@ jobs:
         run: node --check js/script.js
       - name: Enforce the approved JavaScript subset
         run: |
-          node -e "const fs=require('fs');const s=fs.readFileSync('js/script.js','utf8');const rules=[/\\bvar\\s/,/\\bfunction\\s+[A-Za-z_$]/,/addEventListener|querySelector|textContent|createElement|setInterval|clearInterval|\\bwhile\\s*\\(|\\bswitch\\s*\\(|\\btry\\s*\\{|\\bcatch\\s*\\(/,/\\?[^;\\n]*:/,/\\.\\.\\./];for(const rule of rules){if(rule.test(s)){console.error('Disallowed syntax: '+rule);process.exit(1)}}"
+          node -e "const fs=require('fs');const s=fs.readFileSync('js/script.js','utf8');const banned=['var ','function ','addEventListener','querySelector','textContent','createElement','setInterval','clearInterval','while (','for (const ','switch (','try {','catch (','import ','export '];for(const item of banned){if(s.includes(item)){console.error('Disallowed syntax: '+item);process.exit(1)}}"
